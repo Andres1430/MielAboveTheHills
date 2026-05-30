@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Above The Hills — Coffee Blossom Honey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --honey:    #C07A1A;
+      --honey-lt: #E8A835;
+      --honey-dk: #7A4A0A;
+      --cream:    #F5EDD8;
+      --parchment:#EDE0C0;
+      --forest:   #1E2D1A;
+      --charcoal: #1A1A18;
+      --gold:     #D4A017;
+      --white:    #FDFAF4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--charcoal);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: transparent;
+      transition: background .4s;
+    }
+    nav.scrolled { background: rgba(26,26,24,.92); backdrop-filter: blur(8px); }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: .15em;
+      color: var(--honey-lt);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none; opacity: .75;
+      transition: opacity .25s, color .25s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--honey-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 6rem 4rem 4rem;
+      position: relative; overflow: hidden;
+      background: var(--charcoal);
+    }
+    /* texture grain overlay */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    /* amber glow blob */
+    .hero::after {
+      content: '';
+      position: absolute; top: 10%; right: 5%;
+      width: 55vw; height: 70vh; z-index: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(192,122,26,.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: .68rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--honey-lt); margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 3rem; height: 1px; background: var(--honey-lt);
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+    }
+    .hero-h1 em { font-style: italic; color: var(--honey-lt); }
+    .hero-desc {
+      font-size: .82rem; line-height: 1.95; letter-spacing: .04em;
+      color: rgba(245,237,216,.65); max-width: 36ch;
+      margin-bottom: 2.8rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: .9rem;
+      padding: .9rem 2.4rem;
+      border: 1px solid var(--honey);
+      color: var(--honey-lt); text-decoration: none;
+      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+      transition: background .3s, color .3s;
+      position: relative; overflow: hidden;
+    }
+    .hero-cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--honey); transform: translateX(-101%);
+      transition: transform .35s ease;
+    }
+    .hero-cta:hover::before { transform: translateX(0); }
+    .hero-cta span { position: relative; z-index: 1; }
+    .hero-cta:hover span { color: var(--charcoal); }
+    .hero-cta svg { position: relative; z-index: 1; transition: transform .3s; }
+    .hero-cta:hover svg { transform: translateX(5px); }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: flex-end;
+    }
+    .bottle-wrap {
+      position: relative;
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    .bottle-wrap img {
+      width: min(340px, 45vw);
+      filter: drop-shadow(0 30px 60px rgba(192,122,26,.35));
+    }
+    /* altitude badge */
+    .badge {
+      position: absolute; bottom: 14%; right: -6%;
+      width: 100px; height: 100px; border-radius: 50%;
+      border: 1px solid var(--honey);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(26,26,24,.85); backdrop-filter: blur(4px);
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .badge-inner { animation: spin-r 20s linear infinite; text-align: center; }
+    @keyframes spin-r { to { transform: rotate(-360deg); } }
+    .badge-inner span:first-child {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; color: var(--honey-lt); display: block; line-height: 1;
+    }
+    .badge-inner span:last-child {
+      font-size: .5rem; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(245,237,216,.6); display: block; margin-top: .2rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 0 4rem; margin: 1rem 0;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(192,122,26,.4), transparent);
+    }
+    .divider svg { color: var(--honey); flex-shrink: 0; }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border-top: 1px solid rgba(192,122,26,.2);
+      border-bottom: 1px solid rgba(192,122,26,.2);
+    }
+    .stat {
+      padding: 3rem 4rem;
+      border-right: 1px solid rgba(192,122,26,.2);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300; color: var(--honey-lt);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .62rem; letter-spacing: .25em; text-transform: uppercase;
+      color: rgba(245,237,216,.5); margin-top: .6rem;
+    }
+
+    /* ── FEATURES ── */
+    .section { padding: 6rem 4rem; }
+    .section-tag {
+      font-size: .65rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--honey-lt); display: flex; align-items: center; gap: .7rem;
+      margin-bottom: 1rem;
+    }
+    .section-tag::before {
+      content: ''; width: 2rem; height: 1px; background: var(--honey-lt);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 300;
+      color: var(--white); line-height: 1.1;
+      max-width: 22ch; margin-bottom: 4rem;
+    }
+    .section-title em { font-style: italic; color: var(--honey-lt); }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .feature {
+      background: rgba(255,255,255,.02);
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(192,122,26,.12);
+      transition: background .3s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .feature::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--honey);
+      transform: scaleX(0); transition: transform .35s;
+      transform-origin: left;
+    }
+    .feature:hover { background: rgba(192,122,26,.06); border-color: rgba(192,122,26,.3); }
+    .feature:hover::before { transform: scaleX(1); }
+    .feature-icon {
+      font-size: 1.8rem; margin-bottom: 1.2rem;
+    }
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 400; color: var(--white);
+      margin-bottom: .7rem;
+    }
+    .feature-desc {
+      font-size: .75rem; line-height: 1.85; letter-spacing: .03em;
+      color: rgba(245,237,216,.55);
+    }
+
+    /* ── STORY ── */
+    .story {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; min-height: 60vh;
+    }
+    .story-visual {
+      background: linear-gradient(135deg, var(--honey-dk) 0%, #3A2005 50%, var(--charcoal) 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-visual::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(212,160,23,.15)'/%3E%3C/svg%3E") repeat;
+    }
+    .story-map-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 9rem);
+      color: rgba(192,122,26,.18); letter-spacing: .05em;
+      line-height: 1; text-align: center; user-select: none;
+      position: relative; z-index: 1;
+    }
+    .story-map-text span { display: block; }
+    .story-map-text span:nth-child(2) { color: rgba(232,168,53,.25); margin-left: 2rem; }
+    .story-copy {
+      padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+      background: rgba(255,255,255,.015);
+      border-left: 1px solid rgba(192,122,26,.15);
+    }
+    .story-copy p {
+      font-size: .82rem; line-height: 2; letter-spacing: .04em;
+      color: rgba(245,237,216,.65); margin-bottom: 1.2rem;
+    }
+    .story-copy p strong { color: var(--honey-lt); font-weight: 500; }
+
+    /* ── PRODUCT DETAIL ── */
+    .product {
+      display: grid; grid-template-columns: 5fr 7fr;
+      gap: 4rem; align-items: center;
+    }
+    .product-img-wrap {
+      position: relative; display: flex; justify-content: center;
+    }
+    .product-img-wrap img {
+      width: min(280px, 38vw);
+      filter: drop-shadow(0 20px 50px rgba(192,122,26,.3));
+    }
+    .product-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(192,122,26,.15), transparent 65%);
+      pointer-events: none;
+    }
+    .product-info-list { list-style: none; margin-top: 2.5rem; }
+    .product-info-list li {
+      display: flex; align-items: baseline; gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid rgba(192,122,26,.12);
+      font-size: .78rem;
+    }
+    .product-info-list li:first-child { border-top: 1px solid rgba(192,122,26,.12); }
+    .pil-key {
+      min-width: 10ch; font-size: .62rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--honey-lt);
+    }
+    .pil-val { color: rgba(245,237,216,.7); line-height: 1.5; }
+
+    .price-wrap {
+      margin-top: 2.5rem;
+      display: flex; align-items: baseline; gap: 1rem;
+    }
+    .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem; font-weight: 300; color: var(--honey-lt);
+    }
+    .price-unit { font-size: .72rem; letter-spacing: .2em; color: rgba(245,237,216,.4); }
+    .buy-btn {
+      margin-top: 1.8rem;
+      display: inline-block; padding: 1rem 3rem;
+      background: var(--honey); color: var(--charcoal);
+      text-decoration: none; font-size: .72rem; letter-spacing: .3em;
+      text-transform: uppercase; font-weight: 500;
+      transition: background .25s;
+    }
+    .buy-btn:hover { background: var(--honey-lt); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 6rem 4rem; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .testi {
+      border: 1px solid rgba(192,122,26,.15);
+      padding: 2rem;
+      background: rgba(255,255,255,.02);
+      transition: border-color .3s;
+    }
+    .testi:hover { border-color: rgba(192,122,26,.35); }
+    .testi-stars { color: var(--honey-lt); font-size: .9rem; letter-spacing: .2em; margin-bottom: 1rem; }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.05rem; line-height: 1.7; color: rgba(245,237,216,.8);
+      margin-bottom: 1.2rem;
+    }
+    .testi-author {
+      font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--honey-lt);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(192,122,26,.15);
+      padding: 3rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+      letter-spacing: .15em; color: var(--honey-lt);
+    }
+    .footer-copy {
+      font-size: .62rem; letter-spacing: .15em;
+      color: rgba(245,237,216,.35); text-align: center;
+    }
+    .footer-loc {
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(245,237,216,.4); text-align: right;
+    }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+      .hero-visual { justify-content: flex-end; }
+      .badge { right: 2%; bottom: 5%; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(192,122,26,.2); padding: 2rem 2rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; }
+      .story-visual { min-height: 220px; }
+      .story-copy { padding: 3rem 1.5rem; }
+      .product { grid-template-columns: 1fr; }
+      .section { padding: 4rem 1.5rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .footer-loc { text-align: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-logo">Above The Hills</div>
+    <ul class="nav-links">
+      <li><a href="#producto">Producto</a></li>
+      <li><a href="#historia">Nuestra Historia</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#comprar">Comprar</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="hero-eyebrow">El Salvador · Ataco · 5,000 ft</p>
+      <h1 class="hero-h1">
+        La miel<br>
+        <em>a otro nivel</em>
+      </h1>
+      <p class="hero-desc">
+        Cosechada entre las montañas del café en Ataco, El Salvador. 
+        100% pura, sin filtrar, sin pasteurizar. 
+        Cada frasco lleva consigo el aroma de flores de café y el frescor 
+        de las alturas.
+      </p>
+      <a href="#comprar" class="hero-cta">
+        <span>Descubrir la miel</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="bottle-wrap">
+        <img src="Above_Miel_Andrés_octavo.jpg" alt="Above The Hills Coffee Blossom Honey" />
+        <div class="badge">
+          <div class="badge-inner">
+            <span>5K</span>
+            <span>ft altitude</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 3c1.7 0 3 1.3 3 3S13.7 11 12 11 9 9.7 9 8s1.3-3 3-3zm0 14.2c-2.5 0-4.7-1.2-6-3.1.03-2 4-3.1 6-3.1 2 0 5.97 1.1 6 3.1-1.3 1.9-3.5 3.1-6 3.1z"/></svg>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="stat-num">5,000</div>
+      <div class="stat-label">Pies sobre el nivel del mar</div>
+    </div>
+    <div class="stat reveal" style="transition-delay:.15s">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Pura · Sin filtrar · Sin pasteurizar</div>
+    </div>
+    <div class="stat reveal" style="transition-delay:.3s">
+      <div class="stat-num">354g</div>
+      <div class="stat-label">Contenido neto por frasco</div>
+    </div>
+  </div>
+
+  <!-- BENEFICIOS -->
+  <section class="section" id="beneficios">
+    <p class="section-tag reveal">Por qué elegirnos</p>
+    <h2 class="section-title reveal">
+      Pureza que se siente<br><em>en cada gota</em>
+    </h2>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="feature-icon">🌸</div>
+        <h3 class="feature-title">Flor de Café</h3>
+        <p class="feature-desc">Nuestras abejas polinizan exclusivamente flores de cafeto, otorgando a la miel un perfume floral único e inconfundible que solo existe en las zonas altas de El Salvador.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.1s">
+        <div class="feature-icon">🏔️</div>
+        <h3 class="feature-title">Alta Montaña</h3>
+        <p class="feature-desc">El Arco, Ataco está a 1,500 metros sobre el nivel del mar. La temperatura fresca y la flora volcánica contribuyen a una miel densa, compleja y de extraordinaria calidad.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.2s">
+        <div class="feature-icon">🍯</div>
+        <h3 class="feature-title">Sin Procesar</h3>
+        <p class="feature-desc">Jamás filtrada ni pasteurizada. Preservamos todas las enzimas naturales, el polen y los antioxidantes que la naturaleza deposita en cada celda del panal.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.3s">
+        <div class="feature-icon">🌿</div>
+        <h3 class="feature-title">Artesanal</h3>
+        <p class="feature-desc">Cada cosecha es limitada y realizada a mano por apicultores locales que trabajan en armonía con los ciclos de floración del café y el respeto al ecosistema.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.4s">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Energía Natural</h3>
+        <p class="feature-desc">Rica en fructosa, glucosa y minerales traza. La combinación perfecta para un endulzante que nutre y da energía sin los picos glucémicos del azúcar refinada.</p>
+      </div>
+      <div class="feature reveal" style="transition-delay:.5s">
+        <div class="feature-icon">🇸🇻</div>
+        <h3 class="feature-title">Orgullo Salvadoreño</h3>
+        <p class="feature-desc">Un producto nacido en la tierra del café. Above The Hills representa lo mejor de Ahuachapán: tradición, altitud y la riqueza natural de nuestros volcanes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="historia">
+    <div class="story">
+      <div class="story-visual">
+        <div class="story-map-text">
+          <span>EL</span>
+          <span>SALVADOR</span>
+        </div>
+      </div>
+      <div class="story-copy">
+        <p class="section-tag reveal">Nuestra historia</p>
+        <h2 class="section-title reveal" style="margin-bottom:2rem;">
+          Nacida en las<br><em>alturas de Ataco</em>
+        </h2>
+        <p class="reveal">
+          <strong>El Arco</strong> es un rincón secreto del municipio de Ataco, en Ahuachapán, 
+          donde las montañas encuentran las nubes y el café florece a más de 
+          1,500 metros de altitud.
+        </p>
+        <p class="reveal">
+          Fue aquí donde nació <strong>Above The Hills</strong>, con la misión de llevar 
+          la miel más pura de las alturas salvadoreñas directamente a tu mesa. 
+          Sin intermediarios, sin adulteración, sin compromiso.
+        </p>
+        <p class="reveal">
+          Cada frasco es el resultado de semanas de floración del cafeto, 
+          del trabajo silencioso de miles de abejas y del cuidado meticuloso 
+          de nuestros apicultores, quienes conocen cada colmena por nombre.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTO DETALLE -->
+  <section class="section" id="producto">
+    <div class="product">
+      <div class="product-img-wrap reveal">
+        <div class="product-glow"></div>
+        <img src="Above_Miel_Andrés_octavo.jpg" alt="Coffee Blossom Honey — Above The Hills" />
+      </div>
+      <div class="reveal" style="transition-delay:.2s">
+        <p class="section-tag">El Producto</p>
+        <h2 class="section-title" style="margin-bottom:.5rem;">
+          Coffee Blossom<br><em>Honey</em>
+        </h2>
+        <ul class="product-info-list" id="comprar">
+          <li><span class="pil-key">Variedad</span><span class="pil-val">Flor de Café · Monofloral</span></li>
+          <li><span class="pil-key">Origen</span><span class="pil-val">El Arco, Ataco — El Salvador</span></li>
+          <li><span class="pil-key">Altitud</span><span class="pil-val">5,000 ft / ~1,500 m sobre el nivel del mar</span></li>
+          <li><span class="pil-key">Proceso</span><span class="pil-val">Sin filtrar · Sin pasteurizar · Cruda</span></li>
+          <li><span class="pil-key">Contenido</span><span class="pil-val">354 g / 12.5 oz netos</span></li>
+          <li><span class="pil-key">Envase</span><span class="pil-val">Botella de vidrio tipo oliva con tapa de seguridad</span></li>
+        </ul>
+        <div class="price-wrap">
+          <div class="price">$18</div>
+          <div class="price-unit">por frasco · 354g</div>
+        </div>
+        <a href="mailto:info@abovethehills.com" class="buy-btn">Pedir ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALES -->
+  <section class="testimonials">
+    <p class="section-tag reveal">Lo que dicen</p>
+    <h2 class="section-title reveal">Voces que <em>confirman</em><br>la diferencia</h2>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Jamás había probado una miel con un aroma tan floral. El perfume a café que deja en el paladar es absolutamente único."</p>
+        <p class="testi-author">— María José · San Salvador</p>
+      </div>
+      <div class="testi reveal" style="transition-delay:.1s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La uso en mi café de especialidad y mis clientes no pueden creer el nivel de complejidad que añade. Un producto verdaderamente premium."</p>
+        <p class="testi-author">— Barista Carlos R. · Santa Ana</p>
+      </div>
+      <div class="testi reveal" style="transition-delay:.2s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Regalo perfecto para quien aprecia lo artesanal. La presentación en botella de vidrio es elegante y el sabor habla por sí solo."</p>
+        <p class="testi-author">— Andrés M. · Ahuachapán</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Above The Hills</div>
+    <div class="footer-copy">© 2025 Above The Hills · Todos los derechos reservados</div>
+    <div class="footer-loc">El Arco, Ataco<br>Ahuachapán, El Salvador</div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
